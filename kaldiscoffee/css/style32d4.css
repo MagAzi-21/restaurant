@@ -1,0 +1,517 @@
+/*
+Theme Name: Fidalgo
+Theme URI: https://fidalgo.qodeinteractive.com
+Description: Restaurant WordPress Theme
+Author: Elated Themes
+Author URI: https://qodeinteractive.com
+Text Domain: fidalgo
+Tags: one-column, two-columns, three-columns, four-columns, left-sidebar, right-sidebar, custom-menu, featured-images, flexible-header, post-formats, sticky-post, threaded-comments, translation-ready
+Version: 1.1
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+*/
+
+/* ============================================================
+   Custom Symmetrical Centered-Logo Split Navbar (Option A)
+   ============================================================ */
+
+#qodef-page-header-inner,
+.qodef-header-sticky-inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 40px !important;
+    position: relative !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.qodef-header-navigation--left {
+    flex: 1 1 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    padding-right: 35px !important;
+    height: 100% !important;
+}
+
+.qodef-header-navigation--right {
+    flex: 1 1 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding-left: 35px !important;
+    height: 100% !important;
+}
+
+#qodef-page-header-inner .qodef-header-logo-link,
+.qodef-header-sticky-inner .qodef-header-logo-link {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 6px 0 !important;
+    margin: 0 !important;
+    z-index: 5 !important;
+}
+
+#qodef-page-header-inner .qodef-header-logo-link img {
+    height: 76px !important;
+    width: 76px !important;
+    max-height: 76px !important;
+    min-height: 76px !important;
+    min-width: 76px !important;
+    object-fit: contain !important;
+    border-radius: 50% !important;
+    display: block !important;
+}
+
+.qodef-header-sticky-inner .qodef-header-logo-link img {
+    height: 56px !important;
+    width: 56px !important;
+    max-height: 56px !important;
+    min-height: 56px !important;
+    min-width: 56px !important;
+    object-fit: contain !important;
+    border-radius: 50% !important;
+    display: block !important;
+}
+
+.qodef-header-navigation ul.menu {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 26px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+.qodef-header-navigation ul.menu > li {
+    position: relative !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+}
+
+.qodef-header-navigation ul.menu > li > a {
+    font-family: 'Jost', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    color: #CED8D8 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 8px 6px !important;
+    transition: color 0.25s ease !important;
+    text-decoration: none !important;
+}
+
+.qodef-header-navigation ul.menu > li > a:hover,
+.qodef-header-navigation ul.menu > li.current-menu-item > a {
+    color: #B58C67 !important;
+}
+
+/* Lowered and calibrated hover underline for standard menu links */
+.qodef-header-navigation ul.menu > li:not(.menu-item-reservation) > a .qodef-menu-item-text {
+    position: relative !important;
+    display: inline-block !important;
+    padding-bottom: 6px !important;
+    margin-bottom: -6px !important;
+    --qodef-background-position: 100% !important;
+    background-repeat: no-repeat !important;
+    background-image: linear-gradient(transparent calc(100% - 1px), #B58C67 1px) !important;
+    background-size: 0 100% !important;
+    background-position-x: 100% !important;
+    background-position-y: 100% !important;
+    transition: 0.35s background-size cubic-bezier(.26, .57, .14, .81) !important;
+}
+
+.qodef-header-navigation ul.menu > li:not(.menu-item-reservation) > a:hover .qodef-menu-item-text,
+.qodef-header-navigation ul.menu > li:not(.menu-item-reservation).current-menu-item > a .qodef-menu-item-text {
+    background-size: 100% 100% !important;
+    background-position-x: 0 !important;
+}
+
+/* Signature Outlined Button (styled like Back-To-Top button) for Reservation */
+.qodef-header-navigation ul.menu > li.menu-item-reservation {
+    margin-left: 12px !important;
+}
+
+.qodef-header-navigation ul.menu > li.menu-item-reservation > a {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    min-width: 140px !important;
+    padding: 10px 24px !important;
+    font-family: 'Jost', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.15em !important;
+    text-transform: uppercase !important;
+    color: #ffffff !important;
+    background-color: transparent !important;
+    border: 1px solid #B58C67 !important;
+    border-radius: 0px !important;
+    text-decoration: none !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    transition: color 0.25s ease-out, background-color 0.25s ease-out, border-color 0.25s ease-out !important;
+}
+
+/* Inner inset border frame */
+.qodef-header-navigation ul.menu > li.menu-item-reservation > a::before {
+    content: '' !important;
+    display: block !important;
+    position: absolute !important;
+    top: 4px !important;
+    left: 4px !important;
+    right: 4px !important;
+    bottom: 4px !important;
+    border: 1px solid #B58C67 !important;
+    opacity: 0.45 !important;
+    box-sizing: border-box !important;
+    pointer-events: none !important;
+    transition: opacity 0.25s ease-out, border-color 0.25s ease-out !important;
+}
+
+/* Dynamic perimeter sweep line on hover (matching #qodef-back-to-top) */
+.qodef-header-navigation ul.menu > li.menu-item-reservation > a::after {
+    content: '' !important;
+    display: block !important;
+    position: absolute !important;
+    top: 4px !important;
+    left: 4px !important;
+    right: 4px !important;
+    bottom: 4px !important;
+    box-sizing: border-box !important;
+    pointer-events: none !important;
+    background-repeat: no-repeat !important;
+    background-size: 0% 1px, 1px 0% !important;
+    background-position: 0 0, 100% 100%, 100% 100%, 0 0 !important;
+    background-image: linear-gradient(0deg, #B58C67, #B58C67),
+                      linear-gradient(0deg, #B58C67, #B58C67),
+                      linear-gradient(0deg, #B58C67, #B58C67),
+                      linear-gradient(0deg, #B58C67, #B58C67) !important;
+    transition: background-size 0.82s cubic-bezier(.36, .03, .2, .91), opacity 0.2s ease-out !important;
+}
+
+/* Center-aligned reservation text without standard underline */
+.qodef-header-navigation ul.menu > li.menu-item-reservation > a .qodef-menu-item-text {
+    position: relative !important;
+    z-index: 2 !important;
+    display: inline-block !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin-right: -0.15em !important;
+    background-image: none !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Hover state */
+.qodef-header-navigation ul.menu > li.menu-item-reservation > a:hover {
+    color: #ffffff !important;
+    border-color: #B58C67 !important;
+    background-color: transparent !important;
+}
+
+.qodef-header-navigation ul.menu > li.menu-item-reservation > a:hover::before {
+    opacity: 0.85 !important;
+}
+
+.qodef-header-navigation ul.menu > li.menu-item-reservation > a:hover::after {
+    background-size: 100% 1px, 1px 100% !important;
+}
+
+/* Active reservations state */
+.qodef-header-navigation ul.menu > li.menu-item-reservation.current-menu-item > a {
+    color: #ffffff !important;
+    border-color: #B58C67 !important;
+    background-color: rgba(181, 140, 103, 0.08) !important;
+}
+
+.qodef-header-navigation ul.menu > li.menu-item-reservation.current-menu-item > a::before {
+    opacity: 0.85 !important;
+}
+
+.qodef-header-navigation ul.menu > li.menu-item-reservation.current-menu-item > a::after {
+    background-size: 100% 1px, 1px 100% !important;
+}
+
+#qodef-page-header-inner .qodef-widget-holder,
+.qodef-header-sticky-inner .qodef-widget-holder {
+    display: none !important;
+}
+
+/* Mobile Header drawer items */
+.qodef-mobile-header-navigation ul li {
+    padding: 10px 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.qodef-mobile-header-navigation ul li a {
+    font-family: 'Jost', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: #CED8D8 !important;
+}
+
+.qodef-mobile-header-navigation ul li.current-menu-item a,
+.qodef-mobile-header-navigation ul li a:hover {
+    color: #B58C67 !important;
+}
+
+@media only screen and (max-width: 1200px) {
+    .qodef-header-navigation ul.menu {
+        gap: 16px !important;
+    }
+    .qodef-header-navigation ul.menu > li > a {
+        font-size: 12px !important;
+        letter-spacing: 0.08em !important;
+    }
+    .qodef-header-navigation ul.menu > li.menu-item-reservation > a {
+        padding: 8px 16px !important;
+        min-width: 120px !important;
+        font-size: 11px !important;
+    }
+    .qodef-header-navigation--left {
+        padding-right: 20px !important;
+    }
+    .qodef-header-navigation--right {
+        padding-left: 20px !important;
+    }
+}
+
+/* ============================================================
+   Hero Section Background Video Display
+   ============================================================ */
+.elementor-element-5909f55 {
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.elementor-element-5909f55 .elementor-background-video-container {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+}
+
+.elementor-element-5909f55 .elementor-background-video-hosted {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    z-index: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.elementor-element-5909f55 .elementor-widget-slider_revolution {
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+
+
+
+/* KALDIS DISTINCTIVE MENU PRICE TYPOGRAPHY & LAYOUT */
+.qodef-restaurant-menu-list .qodef-e-price {
+    font-family: 'Cormorant', 'Cinzel', Georgia, serif !important;
+    font-size: 21px !important;
+    font-weight: 600 !important;
+    color: #c49871 !important;
+    letter-spacing: 0.03em !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    margin-left: 14px !important;
+    display: inline-flex !important;
+    align-items: baseline !important;
+    line-height: 1 !important;
+}
+
+.qodef-restaurant-menu-list.qodef-item-layout--side-by-side .qodef-e-heading {
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+}
+
+.qodef-restaurant-menu-list .qodef-e-title {
+    flex-grow: 1 !important;
+    margin: 0 8px 0 0 !important;
+}
+
+
+/* KALDIS PROMINENT NAVBAR LOGO - DESKTOP & MOBILE */
+#qodef-page-header .qodef-header-logo-link,
+.qodef-header--centered .qodef-header-logo-link {
+    height: 90px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#qodef-page-header .qodef-header-logo-link img,
+.qodef-header--centered .qodef-header-logo-link img,
+#qodef-page-header .qodef-header-logo-link.qodef-height--not-set img {
+    height: 76px !important;
+    width: 76px !important;
+    max-height: 76px !important;
+    min-height: 76px !important;
+    min-width: 76px !important;
+    object-fit: contain !important;
+    border-radius: 50% !important;
+    display: block !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+#qodef-page-header .qodef-header-logo-link:hover img {
+    transform: scale(1.06) !important;
+    box-shadow: 0 6px 22px rgba(196, 152, 113, 0.45) !important;
+}
+
+/* Mobile Header Logo */
+#qodef-page-mobile-header-inner {
+    height: 80px !important;
+}
+
+#qodef-page-mobile-header .qodef-mobile-header-logo-link {
+    height: 80px !important;
+    max-height: 80px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+#qodef-page-mobile-header .qodef-mobile-header-logo-link img,
+#qodef-page-mobile-header .qodef-mobile-header-logo-link.qodef-height--set img,
+#qodef-page-mobile-header .qodef-mobile-header-logo-link.qodef-height--not-set img {
+    height: 56px !important;
+    width: 56px !important;
+    max-height: 56px !important;
+    min-height: 56px !important;
+    min-width: 56px !important;
+    object-fit: contain !important;
+    border-radius: 50% !important;
+    display: block !important;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ============================================================
+   KALDIS PROMINENT FOOTER LOGO & DIVIDER CALIBRATION
+   ============================================================ */
+#qodef-page-footer #qodef-footer-logo-holder {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 10px 0 !important;
+    position: relative !important;
+}
+
+#qodef-page-footer #qodef-footer-logo-holder a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 34px !important;
+    top: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+#qodef-page-footer #qodef-footer-logo-holder img {
+    height: 72px !important;
+    width: 72px !important;
+    max-height: 72px !important;
+    min-height: 72px !important;
+    min-width: 72px !important;
+    max-width: 72px !important;
+    object-fit: contain !important;
+    border-radius: 50% !important;
+    display: block !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+#qodef-page-footer #qodef-footer-logo-holder a:hover img {
+    transform: scale(1.08) !important;
+    box-shadow: 0 6px 22px rgba(196, 152, 113, 0.5) !important;
+}
+
+@media only screen and (max-width: 680px) {
+    #qodef-page-footer #qodef-footer-logo-holder img {
+        height: 58px !important;
+        width: 58px !important;
+        max-height: 58px !important;
+        min-height: 58px !important;
+        min-width: 58px !important;
+        max-width: 58px !important;
+    }
+    #qodef-page-footer #qodef-footer-logo-holder a {
+        margin: 0 20px !important;
+        top: 0 !important;
+    }
+}
+
+/* ============================================================
+   KALDIS HOME PAGE MENU PRICE & ITEM TYPOGRAPHY
+   ============================================================ */
+.kaldis-home-menu-group {
+    margin: 0 !important;
+    text-align: center !important;
+    line-height: 1.8 !important;
+}
+
+.kaldis-home-menu-item {
+    display: inline-flex !important;
+    align-items: baseline !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    margin: 3px 0 !important;
+    line-height: 32px !important;
+    transition: transform 0.2s ease !important;
+}
+
+.kaldis-home-menu-title {
+    font-family: "Jost", Sans-serif !important;
+    font-size: 17px !important;
+    font-weight: 300 !important;
+    color: #CED8D8 !important;
+    letter-spacing: 0.03em !important;
+    transition: color 0.2s ease !important;
+}
+
+.kaldis-home-menu-price {
+    font-family: 'Cormorant', 'Cinzel', Georgia, serif !important;
+    font-size: 21px !important;
+    font-weight: 600 !important;
+    color: #c49871 !important;
+    letter-spacing: 0.04em !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: baseline !important;
+    transition: color 0.2s ease, transform 0.2s ease !important;
+}
+
+.kaldis-home-menu-item:hover .kaldis-home-menu-title {
+    color: #ffffff !important;
+}
+
+.kaldis-home-menu-item:hover .kaldis-home-menu-price {
+    color: #dfb288 !important;
+    transform: scale(1.08) !important;
+}
