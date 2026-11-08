@@ -873,7 +873,7 @@
 </head>
 
 <body
-	class="wp-singular page-template page-template-page-full-width page-template-page-full-width-php page page-id-5089 wp-theme-fidalgo theme-fidalgo qi-blocks-1.3.1 qodef-gutenberg--no-touch qode-framework-1.2.4 woocommerce-no-js qodef-qi--no-touch qi-addons-for-elementor-1.7.8 qi-watermark-1.4.9 qodef-back-to-top--enabled qodef-background-grid-lines--enabled qodef-skin--viridian-green  qodef-content-behind-header qodef-header--split-left-to-right qodef-header-appearance--none qodef-content--behind-header qodef-mobile-header--standard qodef-drop-down-second--full-width qodef-drop-down-second--default fidalgo-core-1.1 fidalgo-1.1 qodef-content-grid-1400 qode-export-1.0 elementor-default elementor-kit-4 elementor-page elementor-page-5089"
+	class="wp-singular page-template page-template-page-full-width page-template-page-full-width-php page page-id-5089 wp-theme-fidalgo theme-fidalgo qi-blocks-1.3.1 qodef-gutenberg--no-touch qode-framework-1.2.4 woocommerce-no-js qodef-qi--no-touch qi-addons-for-elementor-1.7.8 qi-watermark-1.4.9 qodef-back-to-top--enabled qodef-background-grid-lines--enabled qodef-skin--viridian-green  qodef-content-behind-header qodef-header--split-left-to-right qodef-header-appearance--sticky qodef-content--behind-header qodef-mobile-header--standard qodef-drop-down-second--full-width qodef-drop-down-second--default fidalgo-core-1.1 fidalgo-1.1 qodef-content-grid-1400 qode-export-1.0 elementor-default elementor-kit-4 elementor-page elementor-page-5089"
 	itemscope itemtype="https://schema.org/WebPage">
 
 	<!-- GTM Container placement set to automatic -->
@@ -916,8 +916,45 @@
 					</ul>
 				</nav>
 			</div>
-	</div>
-	</header>
+			<div class="qodef-header-sticky">
+				<div class="qodef-header-sticky-inner">
+					<nav class="qodef-header-navigation qodef-header-navigation--left" role="navigation"
+						aria-label="Left Navigation Menu">
+						<ul id="menu-sticky-left" class="menu">
+							<li class="menu-item menu-item-type-post_type menu-item-object-page"><a
+									href="index.html"><span class="qodef-menu-item-text">Home</span></a></li>
+							<li class="menu-item menu-item-type-post_type menu-item-object-page"><a
+									href="menu.html"><span class="qodef-menu-item-text">Menu</span></a></li>
+							<li class="menu-item menu-item-type-post_type menu-item-object-page"><a
+									href="about-us.html"><span class="qodef-menu-item-text">About Us</span></a></li>
+						</ul>
+					</nav>
+					<a itemprop="url" class="qodef-header-logo-link qodef-height--not-set" href="index.html" rel="home">
+						<img loading="lazy" width="78" height="78" src="img/logo-main.png"
+							class="qodef-header-logo-image qodef--main" alt="logo main" itemprop="image" />
+						<img loading="lazy" width="78" height="78" src="img/logo-main.png"
+							class="qodef-header-logo-image qodef--dark" alt="logo dark" itemprop="image" />
+						<img loading="lazy" width="78" height="78" src="img/logo-main.png"
+							class="qodef-header-logo-image qodef--light" alt="logo light" itemprop="image" />
+					</a>
+					<nav class="qodef-header-navigation qodef-header-navigation--right" role="navigation"
+						aria-label="Right Navigation Menu">
+						<ul id="menu-sticky-right" class="menu">
+							<li
+								class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item current_page_item">
+								<a href="gallery.html"><span class="qodef-menu-item-text">Gallery</span></a>
+							</li>
+							<li class="menu-item menu-item-type-post_type menu-item-object-page"><a
+									href="contact.html"><span class="qodef-menu-item-text">Locations</span></a>
+							</li>
+							<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-reservation">
+								<a href="reservations.html"><span class="qodef-menu-item-text">Reservations
+										&amp; Catering</span></a></li>
+						</ul>
+					</nav>
+				</div>
+			</div>
+		</header>
 	<header id="qodef-page-mobile-header" role="banner">
 		<div id="qodef-page-mobile-header-inner" class="">
 			<a itemprop="url" class="qodef-mobile-header-logo-link qodef-height--set qodef-source--image"
@@ -1012,7 +1049,12 @@
 													display: inline-block
 												}
 											</style>
-											<h1 style="text-align: center;">Coffeehouse Gallery</h1>
+											<div class="kaldis-hero-intro">
+												<h1 class="kaldis-hero-title">Coffeehouse Gallery</h1>
+												<div class="kaldis-hero-subtitle-holder">
+													<h6 class="kaldis-hero-subtitle">MOMENTS • AMBIANCE • COFFEE CULTURE ACROSS ETHIOPIA</h6>
+												</div>
+											</div>
 										</div>
 									</div>
 								</div>

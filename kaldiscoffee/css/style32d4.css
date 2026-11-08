@@ -294,6 +294,8 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 .elementor-element-5909f55 {
     position: relative !important;
     overflow: hidden !important;
+    min-height: 100vh !important;
+    height: 100vh !important;
 }
 
 .elementor-element-5909f55 .elementor-background-video-container {
@@ -325,6 +327,7 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 .elementor-element-5909f55 .elementor-widget-slider_revolution {
     position: relative !important;
     z-index: 2 !important;
+    height: 100% !important;
 }
 
 
@@ -514,4 +517,174 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 .kaldis-home-menu-item:hover .kaldis-home-menu-price {
     color: #dfb288 !important;
     transform: scale(1.08) !important;
+}
+
+
+/* ============================================================
+   ALWAYS-VISIBLE PERSISTENT NAVBAR ON SCROLL (DESKTOP & MOBILE)
+   Transparent on Hero -> Frosted Glass when scrolling down
+   ============================================================ */
+
+/* Top header at scroll=0 (Hero section): 100% transparent */
+#qodef-page-header {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-bottom: none !important;
+}
+
+#qodef-page-header-inner {
+    background: transparent !important;
+}
+
+/* Sticky header: HIDDEN offscreen until user starts scrolling */
+.qodef-header-sticky {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    z-index: 9999 !important;
+    transform: translateY(-100%) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    background: rgba(8, 20, 16, 0.35) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+    backdrop-filter: blur(16px) saturate(160%) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.18) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+    transition: transform 0.35s cubic-bezier(.16, 1, .3, 1), opacity 0.3s ease !important;
+}
+
+/* When scrolling down: Sticky navbar appears with frosted glass */
+body.qodef-header--sticky-display .qodef-header-sticky {
+    transform: translateY(0) !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Mobile header: transparent on hero -> frosted glass when scrolling */
+@media only screen and (max-width: 1200px) {
+    #qodef-page-mobile-header {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        z-index: 9999 !important;
+        background: transparent !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        box-shadow: none !important;
+        border-bottom: 1px solid transparent !important;
+        transform: translateY(0) !important;
+        visibility: visible !important;
+        transition: background 0.3s ease, -webkit-backdrop-filter 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
+    }
+
+    body.qodef-header--sticky-display #qodef-page-mobile-header {
+        background: rgba(8, 20, 16, 0.40) !important;
+        -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+        backdrop-filter: blur(16px) saturate(160%) !important;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+    }
+}
+
+/* ============================================================
+   HERO TRANSPARENT SHADOW OVERLAY FOR CONTRAST & LEGIBILITY
+   (Inner pages: About, Locations, Gallery, Menu, Reservations)
+   ============================================================ */
+.elementor-element-47c9447,
+.elementor-element-ea7c1b7,
+.elementor-element-6efc1b0,
+.elementor-element-b8d61b9,
+.elementor-element-704138e {
+    position: relative !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+}
+
+.elementor-element-47c9447::after,
+.elementor-element-ea7c1b7::after,
+.elementor-element-6efc1b0::after,
+.elementor-element-b8d61b9::after,
+.elementor-element-704138e::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(180deg, rgba(8, 18, 14, 0.28) 0%, rgba(8, 18, 14, 0.48) 100%),
+                radial-gradient(circle at center, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.35) 100%) !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+.elementor-element-47c9447 > *,
+.elementor-element-ea7c1b7 > *,
+.elementor-element-6efc1b0 > *,
+.elementor-element-b8d61b9 > *,
+.elementor-element-704138e > * {
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+.kaldis-hero-intro {
+    position: relative !important;
+    z-index: 2 !important;
+    text-align: center !important;
+    width: 100% !important;
+    max-width: 900px !important;
+    margin: 0 auto !important;
+    padding: 60px 20px 40px 20px !important;
+    box-sizing: border-box !important;
+}
+
+.kaldis-hero-intro .kaldis-hero-title,
+.elementor-element-b8d61b9 .qodef-m-title {
+    font-family: 'Cormorant', 'Cinzel', Georgia, serif !important;
+    font-size: 58px !important;
+    font-weight: 400 !important;
+    color: #FFFFFF !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.12em !important;
+    line-height: 1.15 !important;
+    margin: 0 0 14px 0 !important;
+    text-shadow: 0 3px 20px rgba(0, 0, 0, 0.95), 0 1px 4px rgba(0, 0, 0, 0.95) !important;
+}
+
+.kaldis-hero-intro .kaldis-hero-subtitle-holder {
+    margin-top: 14px !important;
+}
+
+.kaldis-hero-intro .kaldis-hero-subtitle,
+.elementor-element-b8d61b9 .qodef-m-text h6 {
+    font-family: 'Jost', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #C49871 !important;
+    letter-spacing: 0.22em !important;
+    text-transform: uppercase !important;
+    margin: 0 !important;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.95) !important;
+}
+
+
+@media only screen and (max-width: 880px) {
+    .kaldis-hero-intro .kaldis-hero-title,
+    .elementor-element-b8d61b9 .qodef-m-title {
+        font-size: 36px !important;
+        letter-spacing: 0.08em !important;
+    }
+    .kaldis-hero-intro .kaldis-hero-subtitle,
+    .elementor-element-b8d61b9 .qodef-m-text h6 {
+        font-size: 11px !important;
+        letter-spacing: 0.14em !important;
+    }
 }
